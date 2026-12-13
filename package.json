@@ -1,0 +1,64 @@
+{
+  "name": "aws-cdk-savings-plans-autopilot",
+  "version": "0.1.0",
+  "description": "AWS CDK app that automates AWS Savings Plans purchases with tranche splitting, guardrails, a cancellable review window, reporting and notifications.",
+  "license": "Apache-2.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "jest",
+    "synth:single": "cdk synth -a 'npx ts-node --prefer-ts-exts bin/single-account.ts' -q",
+    "synth:org": "cdk synth -a 'npx ts-node --prefer-ts-exts bin/organizations.ts' -q",
+    "cancel-intent": "ts-node scripts/cancel-intent.ts"
+  },
+  "dependencies": {
+    "@aws-lambda-powertools/logger": "^2.37.0",
+    "@aws-sdk/client-cost-explorer": "^3.1189.0",
+    "@aws-sdk/client-dynamodb": "^3.1189.0",
+    "@aws-sdk/client-s3": "^3.1189.0",
+    "@aws-sdk/client-savingsplans": "^3.1189.0",
+    "@aws-sdk/client-secrets-manager": "^3.1189.0",
+    "@aws-sdk/client-sns": "^3.1189.0",
+    "@aws-sdk/credential-providers": "^3.1189.0",
+    "@aws-sdk/lib-dynamodb": "^3.1189.0",
+    "aws-cdk-lib": "^2.279.0",
+    "constructs": "^10.8.1"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-eventbridge": "^3.1189.0",
+    "@eslint/js": "^10.0.1",
+    "@types/aws-lambda": "^8.10.165",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^26.6.12",
+    "aws-cdk": "^2.1150.0",
+    "cdk-nag": "^3.1.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "jest": "^30.5.2",
+    "ts-jest": "^29.4.15",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/factualminds-aws-partner/aws-cdk-savings-plans-autopilot.git"
+  },
+  "homepage": "https://github.com/factualminds-aws-partner/aws-cdk-savings-plans-autopilot#readme",
+  "bugs": {
+    "url": "https://github.com/factualminds-aws-partner/aws-cdk-savings-plans-autopilot/issues"
+  },
+  "keywords": [
+    "aws",
+    "aws-cdk",
+    "savings-plans",
+    "finops",
+    "cost-optimization",
+    "cost-explorer",
+    "typescript"
+  ]
+}

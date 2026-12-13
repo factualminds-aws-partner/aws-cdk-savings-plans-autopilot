@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "lib": ["ES2022"],
+    "strict": true,
+    "noImplicitReturns": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "types": ["node", "jest"],
+    "rootDir": ".",
+    "isolatedModules": true,
+    "outDir": "dist"
+  },
+  "include": ["bin", "lib", "src", "scripts", "test"],
+  "exclude": ["node_modules", "cdk.out"]
+}

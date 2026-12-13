@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: npm test -- --ci
+      - name: Synth single-account example (cdk-nag enforced)
+        run: npm run synth:single
+        env:
+          CDK_DEFAULT_ACCOUNT: '123456789012'
+          CDK_DEFAULT_REGION: us-east-1
+      - name: Synth Organizations example (delegated account)
+        run: npm run synth:org -- -c managementAccount=111111111111 -c autopilotAccount=222222222222 -c externalId=ci-only
+        env:
+          CDK_DEFAULT_REGION: us-east-1

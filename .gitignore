@@ -1,0 +1,11 @@
+node_modules/
+cdk.out/
+dist/
+*.js
+!jest.config.js
+!eslint.config.mjs
+*.d.ts
+coverage/
+.env
+.DS_Store
+cdk.context.json
