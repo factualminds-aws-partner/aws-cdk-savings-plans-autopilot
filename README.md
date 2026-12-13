@@ -17,8 +17,6 @@ An AWS CDK v2 (TypeScript) app that buys AWS Savings Plans for you, a little at 
 - **Reports** on coverage, utilization, net savings, active and queued commitments, and recent actions. Snapshots go to S3 and DynamoDB, and a summary goes out by email, Slack or Microsoft Teams.
 - **Dry run by default.** Nothing is bought until you set `purchaseEnabled: true`.
 
-This is a CDK take on the approach in [etiennechabert/terraform-aws-sp-autopilot](https://github.com/etiennechabert/terraform-aws-sp-autopilot).
-
 ## How it works
 
 ```mermaid
